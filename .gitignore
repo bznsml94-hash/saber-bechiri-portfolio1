@@ -1,0 +1,21 @@
+# Local tooling / editor
+.claude/
+.vscode/
+.idea/
+
+# Dependencies & builds (none today, kept for the future)
+node_modules/
+dist/
+build/
+
+# Secrets
+.env
+.env.*
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Original, uncropped photo (the site only uses assets/portrait-cut.webp)
+assets/portrait.jpg
