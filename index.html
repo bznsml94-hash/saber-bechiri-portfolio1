@@ -373,7 +373,7 @@ html.lang-switching [data-ldir]{ transition:none }
 @media (min-width:768px){ .stats__panel{ padding-inline:4rem } }
 .stats__h2{ margin-top:1rem; max-width:22ch; font-size:1.875rem; font-weight:600; letter-spacing:-.01em; line-height:1.2; --d:120ms }
 @media (min-width:768px){ .stats__h2{ font-size:2.25rem } }
-.stats__grid{ margin-top:2.5rem; display:grid; grid-template-columns:repeat(2,1fr); column-gap:2rem; row-gap:3rem }
+.stats__grid{ margin-top:0; display:grid; grid-template-columns:repeat(2,1fr); column-gap:2rem; row-gap:3rem }
 @media (min-width:1024px){ .stats__grid{ grid-template-columns:repeat(4,1fr) } }
 .stats__grid li{ --from:translateY(20px); border-top:1px solid rgba(255,255,255,.22); padding-top:1.5rem }
 .stat__num{ width:fit-content; unicode-bidi:isolate; font-family:'Onest',sans-serif; font-variant-numeric:tabular-nums; font-size:3rem; font-weight:600; letter-spacing:-.02em; line-height:1 }
@@ -636,7 +636,7 @@ html.lang-switching [data-ldir]{ transition:none }
           <span class="row__idx">03</span><div class="row__txt"><h3 data-i18n="sv3t">يعمل بسلاسة على كل الشاشات</h3><p data-i18n="sv3d">تصميم سريع ومريح على الهاتف والكمبيوتر، بنص عربي وإنجليزي واضح وسهل القراءة.</p></div>
           <span class="row__badge" data-h="xd:0:5" data-hc="300,18" data-ht="a"><svg class="ic"><use href="#i-aur"/></svg></span></div></a></li>
         <li data-rv style="--d:240ms"><a href="#services"><div class="row" data-h="bg:0:1 ps:1.5:2 pe:1.5:1.25" data-hc="240,26" data-ht="a">
-          <span class="row__idx">04</span><div class="row__txt"><h3 data-i18n="sv4t">صور قبل وبعد وآراء المرضى</h3><p data-i18n="sv4d">أعرض نتائج عملك الحقيقية وآراء مرضاك، وهي ما يقنع المريض الجديد بالحجز.</p></div>
+          <span class="row__idx">04</span><div class="row__txt"><h3 data-i18n="sv4t">صور قبل وبعد وآراء المرضى</h3><p data-i18n="sv4d">أعرض نتائج عملك الحقيقية وآراء مرضاك، وهي من أقوى ما يقنع المريض بالحجز.</p></div>
           <span class="row__badge" data-h="xd:0:5" data-hc="300,18" data-ht="a"><svg class="ic"><use href="#i-aur"/></svg></span></div></a></li>
       </ul>
     </div>
@@ -646,7 +646,6 @@ html.lang-switching [data-ldir]{ transition:none }
   <section id="about" style="background:#fff" aria-label="بالأرقام" data-i18n-aria="stEy">
     <div class="shell px stats__in">
       <div class="stats__panel" data-rv data-ldir dir="rtl" lang="ar">
-        <span class="eyebrow eyebrow--light" data-i18n="stEy">بالأرقام</span>
         <ul class="stats__grid">
           <li data-rv style="--d:0ms"><div class="stat__num" dir="ltr">24h</div><p class="stat__lbl" data-i18n="st1">موقعك جاهز خلال 24 إلى 48 ساعة</p></li>
           <li data-rv style="--d:90ms"><div class="stat__num" dir="ltr">100%</div><p class="stat__lbl" data-i18n="st2">متوافق مع الهاتف والكمبيوتر</p></li>
@@ -949,7 +948,7 @@ const EN = {
   sv1t: 'A website that introduces your clinic', sv1d: 'A clear page presenting the doctor, services and opening hours, so patients reach you already trusting you.',
   sv2t: 'Direct contact in one tap', sv2d: 'WhatsApp, phone and map buttons linked to your clinic, so patients can call or find you effortlessly.',
   sv3t: 'Smooth on every screen', sv3d: 'Fast, comfortable design on phone and desktop, with clear, easy-to-read Arabic and English text.',
-  sv4t: 'Before & after photos and patient reviews', sv4d: 'Showcase your real results and your patients’ feedback, the things that convince new patients to book.',
+  sv4t: 'Before & after photos and patient reviews', sv4d: 'Showcase your real results and your patients’ feedback, among the strongest reasons a patient decides to book.',
   ldTag: 'Websites for various medical facilities', wkH: 'Portfolio',
   stEy: 'By the numbers',
   st1: 'Your website ready within 24 to 48 hours', st2: 'Works on mobile and desktop', st3: 'Your website works for your clinic every day, even when it’s closed', st4: 'WhatsApp, phone, map: every way to reach you',
