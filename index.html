@@ -176,6 +176,10 @@ html.lang-switching [data-ldir]{ transition:none }
 /* Blue ribbon trail (pointer devices); the single glow stays only as an idle light on touch screens */
 .hero__trail{ position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; filter:blur(18px) saturate(1.15); opacity:.92 }
 .hero.has-trail .hero__glow{ display:none }
+/* blue glow / trail only where there is a mouse: hidden on phones, tablets and other touch screens */
+@media (hover: none), (pointer: coarse), (max-width: 767.98px){
+  .hero__glow, .hero__trail, .portrait__lightclip{ display:none !important }
+}
 @keyframes glowBreath{ from{ transform:scale(.94); opacity:.85 } to{ transform:scale(1.06); opacity:1 } }
 .portrait{ position:absolute; left:0; right:0; bottom:0; z-index:2; height:26rem; display:flex; justify-content:center; pointer-events:none;
   --from:translateY(40px); --d:300ms; --dur:1.1s }
@@ -554,7 +558,7 @@ html.lang-switching [data-ldir]{ transition:none }
 
     <div class="shell px hero__grid" data-ldir dir="rtl" lang="ar">
       <div class="hero__l">
-        <div data-rv style="--from:translateY(10px);--d:200ms"><span class="eyebrow" data-i18n="heEy">تصميم مواقع للعيادات والمشاريع</span></div>
+        <div data-rv style="--from:translateY(10px);--d:200ms"><span class="eyebrow" data-i18n="heEy">تصميم مواقع للعيادات والمشاريع الطبية</span></div>
         <h1 class="h1" data-split="explicit" aria-label="واجهة رقمية تجعل المريض يجدك قبل غيرك، ويطمئن لعيادتك قبل زيارتها.">
           <span class="ln" aria-hidden="true"><span class="lni" style="--i:0">واجهة رقمية تجعل المريض</span></span>
           <span class="ln" aria-hidden="true"><span class="lni" style="--i:1">يجدك قبل غيرك، ويطمئن</span></span>
@@ -672,7 +676,7 @@ html.lang-switching [data-ldir]{ transition:none }
     <div class="ftr__cols">
       <div>
         <div class="ftr__brand" dir="ltr"><svg class="ic"><use href="#i-logo"/></svg>Saber Bechiri</div>
-        <p class="ftr__tagline" data-i18n="fTag">مصمم مواقع للعيادات والمختبرات والمشاريع: مواقع واضحة تحوّل الزوار إلى مواعيد.</p>
+        <p class="ftr__tagline" data-i18n="ldTag">مواقع لمختلف المرافق الطبية</p>
       </div>
       <div>
         <p class="ftr__title" data-i18n="fExplore">تصفّح</p>
@@ -930,7 +934,7 @@ let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(
 const EN = {
   top: 'Saber Bechiri — back to top', mainNav: 'Main navigation', openMenu: 'Open menu', menu: 'Menu', close: 'Close', time: 'Local time',
   nWorks: 'My work', nServ: 'Services', nContact: 'Contact me',
-  heEy: 'Websites for clinics & businesses',
+  heEy: 'Websites for clinics & medical projects',
   heH: ['A digital front door that helps', 'patients find you first, and trust', 'your clinic before they visit.'],
   heSub: 'More patients, easier contact, and a stronger online presence.',
   waBtn: 'WhatsApp me', callBtn: 'Call me', callAria: 'Call me by phone',
@@ -953,7 +957,6 @@ const EN = {
   stEy: 'By the numbers',
   st1: 'Your website ready within 24 to 48 hours', st2: 'Works on mobile and desktop', st3: 'Your website works for your clinic every day, even when it’s closed', st4: 'WhatsApp, phone, map: every way to reach you',
   fH: 'Ready for a website that brings your clinic more patients?', fCta: 'Start your project on WhatsApp', startWa: 'Start your project on WhatsApp',
-  fTag: 'Website designer for clinics, labs and businesses: clear websites that turn visitors into appointments.',
   fExplore: 'Explore', fServ: 'Services', fWa: 'WhatsApp', fTel: 'Phone', rights: 'All rights reserved.',
 };
 let currentLang = 'ar';
