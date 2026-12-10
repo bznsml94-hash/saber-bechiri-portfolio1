@@ -2,6 +2,9 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8" />
+<!-- Security: only this site, Google Fonts and the pinned Lenis file may load; no plugins, no <base> hijack -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Saber Bechiri — Website Designer</title>
 <meta name="description" content="Saber Bechiri — website designer for clinics and businesses. Professional, mobile-ready, fast websites with direct WhatsApp booking." />
@@ -148,10 +151,6 @@ html.lang-switching [data-ldir]{ transition:none }
 /* ---------- Hero ---------- */
 .hero{ position:relative; isolation:isolate; overflow:hidden; border-radius:0 0 2rem 2rem; background:#c9c9c9;
   background-image:radial-gradient(ellipse 70% 60% at 50% 35%, #ecebe9 0%, rgba(236,235,233,0) 70%), linear-gradient(to bottom, #ecebe9, #c9c9c9) }
-.lr{ position:absolute; inset:0; z-index:0 }
-.lr img, .lr canvas{ position:absolute; inset:0; width:100%; height:100% }
-.lr img{ object-fit:cover }
-.lr canvas{ pointer-events:none }
 .hero__vig{ position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(to bottom, rgba(255,255,255,.35), transparent, rgba(255,255,255,.35)) }
 .hero__wm{ pointer-events:none; position:absolute; left:0; right:0; bottom:7rem; z-index:1; display:flex; justify-content:center; white-space:nowrap; text-align:center; user-select:none;
   font-weight:700; line-height:1; color:rgba(255,255,255,.72);
@@ -447,38 +446,6 @@ html.lang-switching [data-ldir]{ transition:none }
 .nav__start{ text-align:start; text-transform:uppercase; letter-spacing:.025em; color:rgba(255,255,255,.7); text-underline-offset:3px }
 .nav__start:hover{ text-decoration:underline; color:#fff }
 
-/* ---------- Modal ---------- */
-.modal{ position:fixed; inset:0; z-index:110; display:flex; align-items:flex-end; justify-content:center; padding:1rem; background:rgba(17,17,17,.3);
-  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); opacity:0; transition:opacity .5s var(--e-a) }
-@media (min-width:640px){ .modal{ align-items:center } }
-.modal[hidden]{ display:none }
-.modal.open{ opacity:1 }
-.modal__panel{ position:relative; width:100%; max-width:32rem; overflow:hidden; border-radius:2rem; background:#fff; padding:1.5rem;
-  box-shadow:0 25px 50px -12px rgba(0,0,0,.25), 0 0 0 1px #e6e5e2; opacity:0; transform:translateY(28px);
-  transition:opacity .5s var(--e-a), transform .5s var(--e-a) }
-@media (min-width:640px){ .modal__panel{ padding:2rem } }
-.modal.open .modal__panel{ opacity:1; transform:translateY(0) }
-.modal.closing .modal__panel{ opacity:0; transform:translateY(18px) }
-.modal__x{ position:absolute; right:1rem; top:1rem; width:2.25rem; height:2.25rem; display:grid; place-items:center; border-radius:9999px; background:#f1f0ee; color:rgba(17,17,17,.6); font-size:.875rem; transition:background .2s, color .2s }
-.modal__x:hover{ background:#e3e2df; color:#111 }
-.modal__head{ margin-bottom:1.5rem; display:flex; flex-direction:column; gap:.375rem; padding-right:2.5rem }
-.modal__kicker{ display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:500; color:rgba(17,17,17,.6) }
-.modal__kicker::before{ content:""; width:.375rem; height:.375rem; border-radius:9999px; background:#b15f2c }
-.modal__h2{ font-size:1.5rem; font-weight:600; letter-spacing:-.01em; line-height:1.2 }
-@media (min-width:640px){ .modal__h2{ font-size:1.875rem } }
-.form{ display:flex; flex-direction:column; gap:1rem }
-.field{ display:flex; flex-direction:column; gap:.5rem }
-.field > span{ font-size:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.025em; color:rgba(17,17,17,.5) }
-.field input, .field textarea{ width:100%; border:1px solid #e6e5e2; background:rgba(241,240,238,.5); border-radius:.875rem; padding:.75rem 1rem; font:inherit; font-size:.875rem; color:#111; outline:none; transition:border-color .2s, background .2s }
-.field textarea{ resize:none }
-.field input:focus, .field textarea:focus{ border-color:rgba(17,17,17,.3); background:#fff }
-.form__bot{ margin-top:.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem }
-.form__note{ font-size:.75rem; color:rgba(17,17,17,.45) }
-.success{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:1rem; padding-block:2rem }
-.success[hidden], .formstate[hidden]{ display:none }
-.success__badge{ width:3.5rem; height:3.5rem; display:grid; place-items:center; border-radius:9999px; background:#0a0a0a; color:#cf8047; font-size:1.5rem }
-.success h2{ font-size:1.5rem; font-weight:600 }
-.success p{ max-width:32ch; font-size:.875rem; color:rgba(17,17,17,.6) }
 
 @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important } }
 </style>
@@ -726,40 +693,11 @@ html.lang-switching [data-ldir]{ transition:none }
   </div>
 </div>
 
-<!-- ============ RequestModal ============ -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-  <div class="modal__panel" id="modalPanel">
-    <button type="button" class="modal__x" id="modalClose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
-    <div class="formstate" id="formState">
-      <div class="modal__head">
-        <span class="modal__kicker">Start a project</span>
-        <h2 class="modal__h2" id="modalTitle">Tell us what you're building.</h2>
-      </div>
-      <form class="form" id="reqForm">
-        <label class="field"><span>Name</span><input type="text" name="name" required placeholder="Your name" autocomplete="name"></label>
-        <label class="field"><span>Email</span><input type="email" name="email" required placeholder="you@company.com" autocomplete="email"></label>
-        <label class="field"><span>Project</span><textarea name="project" rows="4" required placeholder="A few words about your project, timeline, and budget."></textarea></label>
-        <div class="form__bot">
-          <p class="form__note">We reply within one business day.</p>
-          <button type="submit" class="pill-root">
-            <span class="pill-h" data-h="s:1:1.04" data-hc="320,18" data-ht=".pill-root"><span class="pill pill--dark arrow"><span id="sendLabel">Send request</span><span class="pill__badge"><svg class="ic" data-h="x:0:2 y:0:-2" data-hc="320,18" data-ht=".pill-root"><use href="#i-aur"/></svg></span></span></span>
-          </button>
-        </div>
-      </form>
-    </div>
-    <div class="success" id="successState" hidden>
-      <div class="success__badge"><svg class="ic"><use href="#i-logo"/></svg></div>
-      <h2>Request received</h2>
-      <p>Thanks for reaching out — we'll get back to you within one business day.</p>
-      <button type="button" class="pill-root" id="successClose">
-        <span class="pill-h" data-h="s:1:1.04" data-hc="320,18" data-ht=".pill-root"><span class="pill pill--dark">Close</span></span>
-      </button>
-    </div>
-  </div>
-</div>
-
 <script type="importmap">
-{ "imports": { "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs" } }
+{
+  "imports": { "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs" },
+  "integrity": { "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs": "sha384-xylkEEpDr3EvGG7EcMjVwd2KO6iWkeN76L7WWTJ70HVO2+5aCxUG56HqwoCsW9+R" }
+}
 </script>
 <script type="module">
 /* ============================================================
@@ -1064,91 +1002,6 @@ function tickClock(){
 tickClock(); setInterval(tickClock, 1000);
 
 /* ============================================================
-   LiquidReveal hero
-   ============================================================ */
-(function liquidReveal(){
-  const container = document.getElementById('liquid');
-  if (!container) return; // hero now uses the portrait + blue glow instead of the before/after photo
-  const canvas = container.querySelector('canvas');
-  if (reduceMotion){ canvas.remove(); return; }
-  const afterSrc = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/before.jpg';
-  const brushRadius = 143, decay = 0.016, fadeFrames = 120;
-  const ctx = canvas.getContext('2d');
-  const cover = document.createElement('canvas'), cctx = cover.getContext('2d');
-  const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
-  const brush = document.createElement('canvas'), bctx = brush.getContext('2d');
-  const after = new Image(); after.decoding = 'async'; after.src = afterSrc;
-  let dpr = 1, w = 1, h = 1, radius = brushRadius, diam = 1, loaded = false;
-  let points = [], last = null, idle = fadeFrames + 1, raf = 0;
-
-  function drawCover(){
-    if (!after.complete || !after.naturalWidth) return;
-    cover.width = w; cover.height = h;
-    const s = Math.max(w / after.naturalWidth, h / after.naturalHeight);
-    const dw = after.naturalWidth * s, dh = after.naturalHeight * s;
-    cctx.clearRect(0, 0, w, h);
-    cctx.drawImage(after, (w - dw) / 2, (h - dh) / 2, dw, dh);
-    loaded = true;
-  }
-  function measure(){
-    const r = container.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = Math.max(1, Math.round(r.width * dpr)); h = Math.max(1, Math.round(r.height * dpr));
-    canvas.width = w; canvas.height = h;
-    radius = brushRadius * dpr; diam = Math.ceil(radius * 2);
-    brush.width = brush.height = mask.width = mask.height = diam;
-    const c = diam / 2;
-    const g = mctx.createRadialGradient(c, c, 0, c, c, c);
-    g.addColorStop(0, 'rgba(255,255,255,1)');
-    g.addColorStop(0.55, 'rgba(255,255,255,0.82)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    mctx.clearRect(0, 0, diam, diam); mctx.fillStyle = g; mctx.fillRect(0, 0, diam, diam);
-    drawCover();
-  }
-  after.onload = drawCover;
-  measure();
-  new ResizeObserver(measure).observe(container);
-
-  function stamp(x, y){
-    const c = diam / 2;
-    bctx.globalCompositeOperation = 'source-over';
-    bctx.clearRect(0, 0, diam, diam);
-    bctx.drawImage(mask, 0, 0);
-    bctx.globalCompositeOperation = 'source-in';
-    bctx.drawImage(cover, x - c, y - c, diam, diam, 0, 0, diam, diam);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(brush, x - c, y - c);
-  }
-  function tick(){
-    raf = 0;
-    const drawing = points.length > 0;
-    if (drawing) idle = 0;
-    else { idle++; if (idle > fadeFrames) return; }
-    const fade = drawing ? decay : Math.min(decay + idle * 0.004, 0.5);
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = `rgba(0,0,0,${fade})`;
-    ctx.fillRect(0, 0, w, h);
-    if (drawing){ for (const p of points) stamp(p.x, p.y); points.length = 0; }
-    else if (idle >= fadeFrames) ctx.clearRect(0, 0, w, h);
-    raf = requestAnimationFrame(tick);
-  }
-  addEventListener('pointermove', e => {
-    if (!loaded) return;
-    const r = canvas.getBoundingClientRect();
-    const x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
-    if (x < -radius || y < -radius || x > w + radius || y > h + radius){ last = null; return; }
-    if (last){
-      const dx = x - last.x, dy = y - last.y, dist = Math.hypot(dx, dy);
-      const stepLen = Math.max(radius * 0.3, 1);
-      const n = Math.min(Math.ceil(dist / stepLen), 60);
-      for (let i = 1; i <= n; i++) points.push({ x: last.x + dx * i / n, y: last.y + dy * i / n });
-    } else points.push({ x, y });
-    last = { x, y };
-    if (!raf) raf = requestAnimationFrame(tick);
-  }, { passive: true });
-})();
-
-/* ============================================================
    Hero portrait: tapered blue ribbon trail that follows the pointer
    ============================================================ */
 (function heroGlow(){
@@ -1330,49 +1183,9 @@ document.getElementById('menuClose').addEventListener('click', () => closeMenu()
 nav.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => {
   const id = b.dataset.nav;
   closeMenu(false);
-  if (id === 'modal') openModal(); else scrollToId(id);
+  scrollToId(id);
 }));
 
-/* ============================================================
-   RequestModal
-   ============================================================ */
-const modal = document.getElementById('modal');
-const form = document.getElementById('reqForm');
-const formState = document.getElementById('formState');
-const successState = document.getElementById('successState');
-const sendLabel = document.getElementById('sendLabel');
-let modalOpen = false, modalT, resetT, lastFocus = null;
-function resetModal(){
-  form.reset(); sendLabel.textContent = 'Send request';
-  formState.hidden = false; successState.hidden = true;
-}
-function openModal(){
-  if (modalOpen) return; modalOpen = true;
-  clearTimeout(modalT); clearTimeout(resetT);
-  lastFocus = document.activeElement;
-  modal.hidden = false; modal.classList.remove('closing');
-  void modal.offsetWidth; modal.classList.add('open');
-  stopScroll();
-  setTimeout(() => modal.querySelector('input')?.focus({ preventScroll: true }), 60);
-}
-function closeModal(){
-  if (!modalOpen) return; modalOpen = false;
-  modal.classList.remove('open'); modal.classList.add('closing');
-  startScroll();
-  resetT = setTimeout(resetModal, 300);
-  modalT = setTimeout(() => { if (!modalOpen){ modal.hidden = true; modal.classList.remove('closing'); } }, reduceMotion ? 0 : 500);
-  if (lastFocus && document.contains(lastFocus) && !nav.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
-}
-modal.addEventListener('click', closeModal);
-document.getElementById('modalPanel').addEventListener('click', e => e.stopPropagation());
-document.getElementById('modalClose').addEventListener('click', closeModal);
-document.getElementById('successClose').addEventListener('click', closeModal);
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  sendLabel.textContent = 'Sending…';
-  setTimeout(() => { if (!modalOpen) return; formState.hidden = true; successState.hidden = false; }, 700);
-});
-document.querySelectorAll('[data-modal]').forEach(b => b.addEventListener('click', openModal));
 
 /* ============================================================
    Routing: header buttons, in-page anchors, Escape
@@ -1389,7 +1202,7 @@ document.addEventListener('click', e => {
 });
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (modalOpen) closeModal(); else if (navOpen) closeMenu();
+  if (navOpen) closeMenu();
 });
 </script>
 </body>
